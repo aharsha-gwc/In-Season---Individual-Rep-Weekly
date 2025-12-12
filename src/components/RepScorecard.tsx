@@ -429,6 +429,7 @@ const RepScorecard = ({
   const pickerRef = useRef<HTMLDivElement>(null);
   const [filteredData, setFilteredData] = useState<any>([]);
   const [metricsData, setMetricsData] = useState<any>(null);
+  const [repNameSearch, setRepNameSearch] = useState<string>("");
 
   // Compute filtered options for Rep Name based on selected Rep Type
   const filteredRepNames = selectedRepType
@@ -574,30 +575,6 @@ const RepScorecard = ({
       day: "2-digit",
       year: "numeric",
     });
-  };
-
-  // Format week display as "Dec 1 to Dec 7"
-  const formatWeekDisplay = (weekStr: string) => {
-    if (!weekStr) return "";
-    const parts = weekStr.split(" to ");
-    if (parts.length !== 2) return weekStr;
-
-    const startDate = parseISO(parts[0]);
-    const endDate = parseISO(parts[1]);
-
-    if (!startDate || !endDate) return weekStr;
-
-    const startFormatted = startDate.toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-    });
-
-    const endFormatted = endDate.toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-    });
-
-    return `${startFormatted} to ${endFormatted}`;
   };
 
   const formatHeaderWeekRange = (start: string, end: string) => {
@@ -1102,14 +1079,16 @@ const RepScorecard = ({
     <div className="min-h-screen bg-[#f4f4f4] p-8 font-sans text-slate-800">
       {/* Title and Slicers Section */}
       <div className="mb-6">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4">
-          <h1 className="text-2xl font-medium text-[#1a3c34]">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-20 mb-4">
+          <h1 className="text-2xl font-medium text-[#1a3c34] flex-shrink-0">
             Rep Scorecard - Week
           </h1>
 
-          <div className="grid grid-cols-4 gap-4">
-            <div className="w-full">
-              <Label className="text-xs text-gray-600 mb-1.5 block">
+          {/* FIXED: FLEXBOX + RESPONSIVE WIDTHS */}
+          <div className="flex flex-wrap gap-4 w-full">
+            {/* REP TYPE */}
+            <div className="flex-1 min-w-[150px]">
+              <Label className="text-xs text-gray-600 mb-2 block">
                 Rep Type
               </Label>
               <div className="relative">
@@ -1117,7 +1096,7 @@ const RepScorecard = ({
                   value={selectedRepType}
                   onValueChange={handleRepTypeChange}
                 >
-                  <SelectTrigger className="h-9 bg-white border-gray-200 w-full min-w-[130px] md:min-w-[160px]">
+                  <SelectTrigger className="h-9 bg-white border-gray-200 w-full">
                     <SelectValue placeholder="Select value" />
                   </SelectTrigger>
                   <SelectContent className="max-h-[150px] overflow-y-auto">
@@ -1142,8 +1121,10 @@ const RepScorecard = ({
                 )}
               </div>
             </div>
-            <div className="w-full">
-              <Label className="text-xs text-gray-600 mb-1.5 block">
+
+            {/* REP NAME */}
+            <div className="flex-1 min-w-[150px]">
+              <Label className="text-xs text-gray-600 mb-2 block">
                 Rep Name
               </Label>
               <div className="relative">
@@ -1151,17 +1132,44 @@ const RepScorecard = ({
                   value={selectedRepName}
                   onValueChange={handleRepNameChange}
                 >
-                  <SelectTrigger className="h-9 bg-white border-gray-200 w-full min-w-[130px] md:min-w-[160px]">
+                  <SelectTrigger className="h-9 bg-white border-gray-200 w-full">
                     <SelectValue placeholder="Select value" />
                   </SelectTrigger>
-                  <SelectContent className="max-h-[150px] overflow-y-auto">
-                    {filteredRepNames.map((name: any) => (
-                      <SelectItem key={name} value={name}>
-                        {name}
-                      </SelectItem>
-                    ))}
+                  <SelectContent className="max-h-[250px]">
+                    <div className="px-2 pb-2 sticky top-0 bg-white z-10">
+                      <input
+                        type="text"
+                        placeholder="Search rep name..."
+                        value={repNameSearch}
+                        onChange={(e) => setRepNameSearch(e.target.value)}
+                        onKeyDown={(e) => e.stopPropagation()}
+                        className="w-full h-8 px-3 text-sm border border-gray-200 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        onClick={(e) => e.stopPropagation()}
+                      />
+                    </div>
+                    <div className="max-h-[150px] overflow-y-auto">
+                      {filteredRepNames
+                        .filter((name: string) =>
+                          name
+                            .toLowerCase()
+                            .includes(repNameSearch.toLowerCase())
+                        )
+                        .map((name: any) => (
+                          <SelectItem key={name} value={name}>
+                            {name}
+                          </SelectItem>
+                        ))}
+                      {filteredRepNames.filter((name: string) =>
+                        name.toLowerCase().includes(repNameSearch.toLowerCase())
+                      ).length === 0 && (
+                        <div className="px-2 py-6 text-center text-sm text-gray-500">
+                          No results found
+                        </div>
+                      )}
+                    </div>
                   </SelectContent>
                 </Select>
+
                 {selectedRepName && (
                   <button
                     onClick={(e) => {
@@ -1176,21 +1184,24 @@ const RepScorecard = ({
                 )}
               </div>
             </div>
-            <div className="w-full">
-              <Label className="text-xs text-gray-600 mb-1.5 block">Week</Label>
+
+            {/* WEEK */}
+            <div className="flex-1 min-w-[225px]">
+              <Label className="text-xs text-gray-600 mb-2 block">Week</Label>
               <div className="relative">
                 <Select value={selectedWeek} onValueChange={setSelectedWeek}>
-                  <SelectTrigger className="h-9 bg-white border-gray-200 w-full min-w-[160px] md:min-w-[200px]">
+                  <SelectTrigger className="h-9 bg-white border-gray-200 w-full">
                     <SelectValue placeholder="Select value" />
                   </SelectTrigger>
                   <SelectContent className="max-h-[150px] overflow-y-auto">
                     {filteredWeeks.map((w: any) => (
                       <SelectItem key={w} value={w}>
-                        {formatWeekDisplay(w)}
+                        {w}
                       </SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
+
                 {selectedWeek && (
                   <button
                     onClick={(e) => {
@@ -1206,10 +1217,12 @@ const RepScorecard = ({
               </div>
             </div>
 
-            <div className="w-full">
-              <Label className="text-xs text-gray-600 mb-1.5 block">
+            {/* END OF WEEK DATE */}
+            <div className="flex-1 min-w-[160px]">
+              <Label className="text-xs text-gray-600 mb-2 block">
                 End of Week Date
               </Label>
+
               <div className="relative" ref={pickerRef}>
                 <button
                   onClick={() => setIsOpen(!isOpen)}
@@ -1225,6 +1238,7 @@ const RepScorecard = ({
                         : "Select da..."}
                     </span>
                   </div>
+
                   <ChevronRight
                     className={`h-4 w-4 text-gray-400 transition ${
                       isOpen ? "rotate-90" : ""
@@ -1319,7 +1333,9 @@ const RepScorecard = ({
                 ? "Select control value"
                 : `${headerRepName} - ${headerRepType}`}
             </div>
-            <div className="text-center font-medium text-sm">Selected Week</div>
+            <div className="text-center font-medium text-sm ml-24">
+              Selected Week
+            </div>
             <div className="text-center font-medium text-sm">Prior Week</div>
           </div>
 
