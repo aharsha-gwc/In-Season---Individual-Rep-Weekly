@@ -1,0 +1,19 @@
+{
+  "name": "In Season - Individual Rep Weekly",
+  "version": "0.0.1",
+  "size": {
+    "width": 3,
+    "height": 3
+  },
+  "mapping": [
+    {
+      "dataSetId": "2d3f8079-8e8d-468b-8cc0-78717da499a7",
+      "alias": "rep_scorecard_by_week",
+      "fields": []
+    }
+  ],
+  "collections": [],
+  "workflowMapping": [],
+  "id": "d29ff48b-cc13-4e07-afad-b0a5ea82a5d0",
+  "proxyId": "ee045195-6719-444c-8d96-9462a8d97ceb"
+}
