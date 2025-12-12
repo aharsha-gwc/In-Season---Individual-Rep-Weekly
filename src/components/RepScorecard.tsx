@@ -1120,263 +1120,263 @@ const RepScorecard = ({
 
   return (
     <div className="min-h-screen bg-[#f4f4f4] p-8 font-sans text-slate-800">
-      {/* Header & Slicers */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
-        <h1 className="text-2xl font-medium text-[#1a3c34]">
-          Rep Scorecard - Week
-        </h1>
+      {/* Title and Slicers Section */}
+      <div className="mb-6">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4">
+          <h1 className="text-2xl font-medium text-[#1a3c34]">
+            Rep Scorecard - Week
+          </h1>
 
-        <div className="grid grid-cols-4 gap-4">
-          <div className="w-full">
-            <Label className="text-xs text-gray-600 mb-1.5 block">
-              Rep Type
-            </Label>
-            <div className="relative">
-              <Select
-                value={selectedRepType}
-                onValueChange={handleRepTypeChange}
-              >
-                <SelectTrigger className="h-9 bg-white border-gray-200 w-full">
-                  <SelectValue placeholder="Select type" />
-                </SelectTrigger>
-                <SelectContent className="max-h-[150px] overflow-y-auto">
-                  {repType.map((type: any) => (
-                    <SelectItem key={type} value={type}>
-                      {type}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              {selectedRepType && (
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleRepTypeChange("");
-                  }}
-                  className="absolute right-8 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
-                  aria-label="Clear selection"
+          <div className="grid grid-cols-4 gap-4">
+            <div className="w-full">
+              <Label className="text-xs text-gray-600 mb-1.5 block">
+                Rep Type
+              </Label>
+              <div className="relative">
+                <Select
+                  value={selectedRepType}
+                  onValueChange={handleRepTypeChange}
                 >
-                  <X className="h-4 w-4" />
-                </button>
-              )}
+                  <SelectTrigger className="h-9 bg-white border-gray-200 w-full">
+                    <SelectValue placeholder="Select value" />
+                  </SelectTrigger>
+                  <SelectContent className="max-h-[150px] overflow-y-auto">
+                    {repType.map((type: any) => (
+                      <SelectItem key={type} value={type}>
+                        {type}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                {selectedRepType && (
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleRepTypeChange("");
+                    }}
+                    className="absolute right-8 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+                    aria-label="Clear selection"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                )}
+              </div>
             </div>
-          </div>
-          <div className="w-full">
-            <Label className="text-xs text-gray-600 mb-1.5 block">
-              Rep Name
-            </Label>
-            <div className="relative">
-              <Select
-                value={selectedRepName}
-                onValueChange={handleRepNameChange}
-              >
-                <SelectTrigger className="h-9 bg-white border-gray-200 w-full">
-                  <SelectValue placeholder="Select name" />
-                </SelectTrigger>
-                <SelectContent className="max-h-[150px] overflow-y-auto">
-                  {filteredRepNames.map((name: any) => (
-                    <SelectItem key={name} value={name}>
-                      {name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              {selectedRepName && (
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleRepNameChange("");
-                  }}
-                  className="absolute right-8 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
-                  aria-label="Clear selection"
+            <div className="w-full">
+              <Label className="text-xs text-gray-600 mb-1.5 block">
+                Rep Name
+              </Label>
+              <div className="relative">
+                <Select
+                  value={selectedRepName}
+                  onValueChange={handleRepNameChange}
                 >
-                  <X className="h-4 w-4" />
-                </button>
-              )}
+                  <SelectTrigger className="h-9 bg-white border-gray-200 w-full">
+                    <SelectValue placeholder="Select value" />
+                  </SelectTrigger>
+                  <SelectContent className="max-h-[150px] overflow-y-auto">
+                    {filteredRepNames.map((name: any) => (
+                      <SelectItem key={name} value={name}>
+                        {name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                {selectedRepName && (
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleRepNameChange("");
+                    }}
+                    className="absolute right-8 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+                    aria-label="Clear selection"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                )}
+              </div>
             </div>
-          </div>
-          <div className="w-full">
-            <Label className="text-xs text-gray-600 mb-1.5 block">Week</Label>
-            <div className="relative">
-              <Select value={selectedWeek} onValueChange={setSelectedWeek}>
-                <SelectTrigger className="h-9 bg-white border-gray-200 w-full">
-                  <SelectValue placeholder="Select week" />
-                </SelectTrigger>
-                <SelectContent className="max-h-[150px] overflow-y-auto">
-                  {filteredWeeks.map((w: any) => (
-                    <SelectItem key={w} value={w}>
-                      {formatWeekDisplay(w)}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              {selectedWeek && (
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setSelectedWeek("");
-                  }}
-                  className="absolute right-8 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
-                  aria-label="Clear selection"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              )}
+            <div className="w-full">
+              <Label className="text-xs text-gray-600 mb-1.5 block">Week</Label>
+              <div className="relative">
+                <Select value={selectedWeek} onValueChange={setSelectedWeek}>
+                  <SelectTrigger className="h-9 bg-white border-gray-200 w-full">
+                    <SelectValue placeholder="Select value" />
+                  </SelectTrigger>
+                  <SelectContent className="max-h-[150px] overflow-y-auto">
+                    {filteredWeeks.map((w: any) => (
+                      <SelectItem key={w} value={w}>
+                        {formatWeekDisplay(w)}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                {selectedWeek && (
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelectedWeek("");
+                    }}
+                    className="absolute right-8 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+                    aria-label="Clear selection"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                )}
+              </div>
             </div>
-          </div>
 
-          <div className="w-full">
-            <Label className="text-xs text-gray-600 mb-1.5 block">
-              End of Week Date
-            </Label>
-            <div className="relative" ref={pickerRef}>
-              <button
-                onClick={() => setIsOpen(!isOpen)}
-                className="w-full h-9 px-3 bg-white border border-gray-200 rounded text-sm text-gray-700 flex items-center justify-between hover:border-gray-300 transition"
-              >
-                <div className="flex items-center gap-2">
-                  <Calendar className="h-4 w-4 text-gray-500" />
-                  <span>
-                    {startDate && endDate
-                      ? `${formatDate(startDate)} - ${formatDate(endDate)}`
-                      : startDate
-                      ? `${formatDate(startDate)} - Select end date`
-                      : "Select date range..."}
-                  </span>
-                </div>
-                <ChevronRight
-                  className={`h-4 w-4 text-gray-400 transition ${
-                    isOpen ? "rotate-90" : ""
-                  }`}
-                />
-              </button>
-
-              {isOpen && (
-                <div className="absolute top-12 left-0 bg-white border border-gray-200 rounded shadow-lg z-10 p-4 w-80">
-                  <div className="flex items-center justify-between mb-4">
-                    <button
-                      onClick={handlePrevMonth}
-                      className="p-1 hover:bg-gray-100 rounded"
-                    >
-                      <ChevronLeft className="h-4 w-4" />
-                    </button>
-                    <span className="text-sm font-semibold text-gray-900">
-                      {currentMonth.toLocaleDateString("en-US", {
-                        month: "long",
-                        year: "numeric",
-                      })}
+            <div className="w-full">
+              <Label className="text-xs text-gray-600 mb-1.5 block">
+                End of Week Date
+              </Label>
+              <div className="relative" ref={pickerRef}>
+                <button
+                  onClick={() => setIsOpen(!isOpen)}
+                  className="w-full h-9 px-3 bg-white border border-gray-200 rounded text-sm text-gray-700 flex items-center justify-between hover:border-gray-300 transition"
+                >
+                  <div className="flex items-center gap-2">
+                    <Calendar className="h-4 w-4 text-gray-500" />
+                    <span>
+                      {startDate && endDate
+                        ? `${formatDate(startDate)} - ${formatDate(endDate)}`
+                        : startDate
+                        ? `${formatDate(startDate)} - Select end date`
+                        : "Select da..."}
                     </span>
-                    <button
-                      onClick={handleNextMonth}
-                      className="p-1 hover:bg-gray-100 rounded"
-                    >
-                      <ChevronRight className="h-4 w-4" />
-                    </button>
                   </div>
+                  <ChevronRight
+                    className={`h-4 w-4 text-gray-400 transition ${
+                      isOpen ? "rotate-90" : ""
+                    }`}
+                  />
+                </button>
 
-                  <div className="grid grid-cols-7 gap-1 mb-2">
-                    {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(
-                      (day) => (
-                        <div
+                {isOpen && (
+                  <div className="absolute top-12 left-0 bg-white border border-gray-200 rounded shadow-lg z-10 p-4 w-80">
+                    <div className="flex items-center justify-between mb-4">
+                      <button
+                        onClick={handlePrevMonth}
+                        className="p-1 hover:bg-gray-100 rounded"
+                      >
+                        <ChevronLeft className="h-4 w-4" />
+                      </button>
+                      <span className="text-sm font-semibold text-gray-900">
+                        {currentMonth.toLocaleDateString("en-US", {
+                          month: "long",
+                          year: "numeric",
+                        })}
+                      </span>
+                      <button
+                        onClick={handleNextMonth}
+                        className="p-1 hover:bg-gray-100 rounded"
+                      >
+                        <ChevronRight className="h-4 w-4" />
+                      </button>
+                    </div>
+
+                    <div className="grid grid-cols-7 gap-1 mb-2">
+                      {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(
+                        (day) => (
+                          <div
+                            key={day}
+                            className="text-center text-xs font-semibold text-gray-600 py-2"
+                          >
+                            {day}
+                          </div>
+                        )
+                      )}
+                    </div>
+
+                    <div className="grid grid-cols-7 gap-1">
+                      {blanks.map((_, i) => (
+                        <div key={`blank-${i}`}></div>
+                      ))}
+                      {daysArray.map((day) => (
+                        <button
                           key={day}
-                          className="text-center text-xs font-semibold text-gray-600 py-2"
+                          onClick={() => handleDateClick(day)}
+                          className={`h-8 text-xs rounded transition ${
+                            isStartOrEnd(day)
+                              ? "bg-blue-600 text-white font-semibold"
+                              : isDateInRange(day)
+                              ? "bg-blue-100 text-blue-900"
+                              : "hover:bg-gray-100 text-gray-900"
+                          }`}
                         >
                           {day}
-                        </div>
-                      )
+                        </button>
+                      ))}
+                    </div>
+
+                    {startDate && endDate && (
+                      <button
+                        onClick={() => {
+                          setStartDate(null);
+                          setEndDate(null);
+                        }}
+                        className="w-full mt-4 px-3 py-2 text-sm bg-gray-100 text-gray-700 rounded hover:bg-gray-200 transition"
+                      >
+                        Clear Selection
+                      </button>
                     )}
                   </div>
-
-                  <div className="grid grid-cols-7 gap-1">
-                    {blanks.map((_, i) => (
-                      <div key={`blank-${i}`}></div>
-                    ))}
-                    {daysArray.map((day) => (
-                      <button
-                        key={day}
-                        onClick={() => handleDateClick(day)}
-                        className={`h-8 text-xs rounded transition ${
-                          isStartOrEnd(day)
-                            ? "bg-blue-600 text-white font-semibold"
-                            : isDateInRange(day)
-                            ? "bg-blue-100 text-blue-900"
-                            : "hover:bg-gray-100 text-gray-900"
-                        }`}
-                      >
-                        {day}
-                      </button>
-                    ))}
-                  </div>
-
-                  {startDate && endDate && (
-                    <button
-                      onClick={() => {
-                        setStartDate(null);
-                        setEndDate(null);
-                      }}
-                      className="w-full mt-4 px-3 py-2 text-sm bg-gray-100 text-gray-700 rounded hover:bg-gray-200 transition"
-                    >
-                      Clear Selection
-                    </button>
-                  )}
-                </div>
-              )}
+                )}
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Header block (rep name, team, week range, totals) */}
-      <div className="mb-6">
-        {/* Top row: Rep info and Week headers */}
-        <div className="grid grid-cols-[400px_1fr_350px] gap-8 items-start mb-2">
-          {/* LEFT: REP INFO */}
-          <div>
-            <div className="text-sm font-medium mb-2">
-              {headerRepName} - {headerRepType}
-            </div>
-            <div className="text-sm font-medium mt-2">{headerTeam}</div>
-            <div className="text-sm font-medium mt-2">{headerWeekRange}</div>
+        {/* Border after title and slicers */}
+        <div className="border-t border-gray-300 mb-6"></div>
+
+        {/* Left info section with 4 values */}
+        <div className="mb-4">
+          <div className="text-sm font-medium mb-1">
+            {headerRepName} - {headerRepType}
           </div>
-
-          {/* CENTER: SELECTED WEEK HEADER */}
-          <div className="text-center font-medium text-sm mt-6">Selected Week</div>
-
-          {/* RIGHT: PRIOR WEEK HEADER */}
-          <div className="text-center font-medium text-sm mt-6">Prior Week</div>
-        </div>
-
-        {/* Border only under Selected Week and Prior Week */}
-        <div className="grid grid-cols-[415px_1fr_350px] gap-8 mb-4">
-          <div></div>
-          <div className="border-t border-gray-300"></div>
-          <div className="border-t border-gray-300"></div>
-        </div>
-
-        {/* Bottom row: Weekly ranking text and Column headers aligned */}
-        <div className="grid grid-cols-[300px_1fr_350px] gap-x-8 items-center">
-          {/* LEFT: Weekly ranking text */}
-          <div className="text-xs text-gray-600">
+          <div className="text-sm font-medium mb-1">{headerTeam}</div>
+          <div className="text-sm font-medium mb-1">{headerWeekRange}</div>
+          <div className="text-xs text-gray-600 mb-4">
             Weekly ranking out of{" "}
             <span className="font-bold">{headerTotalRepsWeek}</span> reps, YTD
             ranking out of{" "}
             <span className="font-bold">{headerTotalRepsYtd}</span> reps.
           </div>
+        </div>
 
-          {/* CENTER: Selected Week Column Headers */}
-          <div className="grid grid-cols-[0.6fr_2fr] gap-4">
-            <div></div>
-            <div className="grid grid-cols-3 gap-4 text-center text-xs font-bold text-gray-600 uppercase tracking-wider">
-              <div>VALUE</div>
-              <div>RANK</div>
-              <div>TOP REP</div>
+        {/* Border after left info section */}
+        <div className="border-t border-gray-300 mb-4"></div>
+
+        {/* Column headers aligned with grid */}
+        <div className="grid grid-cols-[200px_1fr_350px] gap-x-8 items-center mb-2">
+          {/* Empty space for section title alignment */}
+          <div></div>
+
+          {/* Selected Week section */}
+          <div>
+            <div className="text-center font-medium text-sm mb-2">
+              Selected Week
+            </div>
+            <div className="grid grid-cols-[200px_1fr] gap-4">
+              <div></div>
+              <div className="grid grid-cols-3 gap-4 text-center text-xs font-bold text-gray-600 uppercase tracking-wider">
+                <div>VALUE</div>
+                <div>RANK</div>
+                <div>TOP REP</div>
+              </div>
             </div>
           </div>
 
-          {/* RIGHT: Prior Week Column Headers */}
-          <div className="grid grid-cols-2 gap-4 text-center text-xs font-bold text-gray-600 uppercase tracking-wider">
-            <div>VALUE</div>
-            <div>RANK</div>
+          {/* Prior Week section */}
+          <div>
+            <div className="text-center font-medium text-sm mb-2">
+              Prior Week
+            </div>
+            <div className="grid grid-cols-2 gap-4 text-center text-xs font-bold text-gray-600 uppercase tracking-wider">
+              <div>VALUE</div>
+              <div>RANK</div>
+            </div>
           </div>
         </div>
       </div>
