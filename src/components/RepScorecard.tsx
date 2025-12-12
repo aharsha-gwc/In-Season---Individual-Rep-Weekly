@@ -546,26 +546,6 @@ const RepScorecard = ({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Set default week to the latest (maximum) week when data is loaded
-  useEffect(() => {
-    if (filteredWeeks && filteredWeeks.length > 0 && !selectedWeek) {
-      // Find the week with the latest end date
-      const weeksWithDates = (filteredWeeks as string[]).map((w: string) => {
-        const parts = w.split(" to ");
-        const endDate = parts[1] ? new Date(parts[1]) : new Date(parts[0]);
-        return { week: w, endDate };
-      });
-
-      // Sort by end date descending and get the latest
-      weeksWithDates.sort((a, b) => b.endDate.getTime() - a.endDate.getTime());
-      const latestWeek = weeksWithDates[0]?.week;
-
-      if (latestWeek) {
-        setSelectedWeek(latestWeek);
-      }
-    }
-  }, [filteredWeeks, selectedWeek]);
-
   // --- Helpers for dates & formatting ---
   const isoDate = (d: Date) => {
     const y = d.getFullYear();
@@ -1113,7 +1093,7 @@ const RepScorecard = ({
           firstFilteredRow.END_OF_WEEK_DATE
         )
       : selectedWeek
-    : "All Weeks";
+    : "Select control value";
   const headerTotalRepsWeek =
     firstFilteredRow?.TOTAL_REPS_WEEK ?? filteredData.length;
   const headerTotalRepsYtd = firstFilteredRow?.TOTAL_REPS_YTD ?? "n/a";
@@ -1137,7 +1117,7 @@ const RepScorecard = ({
                   value={selectedRepType}
                   onValueChange={handleRepTypeChange}
                 >
-                  <SelectTrigger className="h-9 bg-white border-gray-200 w-full">
+                  <SelectTrigger className="h-9 bg-white border-gray-200 w-full min-w-[130px] md:min-w-[160px]">
                     <SelectValue placeholder="Select value" />
                   </SelectTrigger>
                   <SelectContent className="max-h-[150px] overflow-y-auto">
@@ -1171,7 +1151,7 @@ const RepScorecard = ({
                   value={selectedRepName}
                   onValueChange={handleRepNameChange}
                 >
-                  <SelectTrigger className="h-9 bg-white border-gray-200 w-full">
+                  <SelectTrigger className="h-9 bg-white border-gray-200 w-full min-w-[130px] md:min-w-[160px]">
                     <SelectValue placeholder="Select value" />
                   </SelectTrigger>
                   <SelectContent className="max-h-[150px] overflow-y-auto">
@@ -1200,7 +1180,7 @@ const RepScorecard = ({
               <Label className="text-xs text-gray-600 mb-1.5 block">Week</Label>
               <div className="relative">
                 <Select value={selectedWeek} onValueChange={setSelectedWeek}>
-                  <SelectTrigger className="h-9 bg-white border-gray-200 w-full">
+                  <SelectTrigger className="h-9 bg-white border-gray-200 w-full min-w-[160px] md:min-w-[200px]">
                     <SelectValue placeholder="Select value" />
                   </SelectTrigger>
                   <SelectContent className="max-h-[150px] overflow-y-auto">
@@ -1331,52 +1311,64 @@ const RepScorecard = ({
         <div className="border-t border-gray-300 mb-6"></div>
 
         {/* Left info section with 4 values */}
-        <div className="mb-4">
+        <div className="mb-1">
+          {/* Row 1: Rep Name/Type + Selected Week + Prior Week headers */}
+          <div className="grid grid-cols-[300px_1fr_350px] gap-x-8 mb-1">
+            <div className="text-sm font-medium">
+              {!selectedRepName
+                ? "Select control value"
+                : `${headerRepName} - ${headerRepType}`}
+            </div>
+            <div className="text-center font-medium text-sm">Selected Week</div>
+            <div className="text-center font-medium text-sm">Prior Week</div>
+          </div>
+
+          {/* Row 2: Team */}
           <div className="text-sm font-medium mb-1">
-            {headerRepName} - {headerRepType}
+            {!selectedRepName ? "Select control value" : headerTeam}
           </div>
-          <div className="text-sm font-medium mb-1">{headerTeam}</div>
-          <div className="text-sm font-medium mb-1">{headerWeekRange}</div>
-          <div className="text-xs text-gray-600 mb-4">
-            Weekly ranking out of{" "}
-            <span className="font-bold">{headerTotalRepsWeek}</span> reps, YTD
-            ranking out of{" "}
-            <span className="font-bold">{headerTotalRepsYtd}</span> reps.
+
+          <div className="grid grid-cols-[415px_1fr_350px] gap-x-8">
+            <div></div>
+            <div className="border-t border-gray-300"></div>
+            <div className="border-t border-gray-300"></div>
           </div>
+
+          {/* Row 3: Week Range */}
+          <div className="text-sm font-medium">{headerWeekRange}</div>
         </div>
 
-        {/* Border after left info section */}
-        <div className="border-t border-gray-300 mb-4"></div>
+        {/* Border after week range */}
 
-        {/* Column headers aligned with grid */}
-        <div className="grid grid-cols-[200px_1fr_350px] gap-x-8 items-center mb-2">
-          {/* Empty space for section title alignment */}
-          <div></div>
+        {/* Row 4: Weekly ranking text + Column headers on same line */}
+        <div className="grid grid-cols-[300px_1fr_350px] gap-x-8 items-center mb-2">
+          {/* LEFT: Weekly ranking text */}
+          <div className="text-xs text-gray-600">
+            Weekly ranking out of{" "}
+            <span className="font-bold">
+              {!selectedRepName ? "Select control value" : headerTotalRepsWeek}
+            </span>{" "}
+            reps, YTD ranking out of{" "}
+            <span className="font-bold">
+              {!selectedRepName ? "Select control value" : headerTotalRepsYtd}
+            </span>{" "}
+            reps.
+          </div>
 
-          {/* Selected Week section */}
-          <div>
-            <div className="text-center font-medium text-sm mb-2">
-              Selected Week
-            </div>
-            <div className="grid grid-cols-[200px_1fr] gap-4">
-              <div></div>
-              <div className="grid grid-cols-3 gap-4 text-center text-xs font-bold text-gray-600 uppercase tracking-wider">
-                <div>VALUE</div>
-                <div>RANK</div>
-                <div>TOP REP</div>
-              </div>
+          {/* CENTER: Selected Week Column Headers */}
+          <div className="grid grid-cols-[100px_1fr] gap-4">
+            <div></div>
+            <div className="grid grid-cols-3 gap-4 text-center text-xs font-bold text-gray-600 uppercase tracking-wider">
+              <div>VALUE</div>
+              <div>RANK</div>
+              <div>TOP REP</div>
             </div>
           </div>
 
-          {/* Prior Week section */}
-          <div>
-            <div className="text-center font-medium text-sm mb-2">
-              Prior Week
-            </div>
-            <div className="grid grid-cols-2 gap-4 text-center text-xs font-bold text-gray-600 uppercase tracking-wider">
-              <div>VALUE</div>
-              <div>RANK</div>
-            </div>
+          {/* RIGHT: Prior Week Column Headers */}
+          <div className="grid grid-cols-2 gap-4 text-center text-xs font-bold text-gray-600 uppercase tracking-wider">
+            <div>VALUE</div>
+            <div>RANK</div>
           </div>
         </div>
       </div>
